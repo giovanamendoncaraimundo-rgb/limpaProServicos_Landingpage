@@ -1,0 +1,681 @@
+/* * =========================================
+ * ESTILOS GLOBAIS E RESET 🧹
+ * ========================================= 
+ */
+* {
+    /* Reset básico para remover margens e preenchimentos padrão do navegador */
+    padding: 0;
+    margin: 0;
+    /* Garante que padding e borda não aumentem o tamanho final do elemento */
+    box-sizing: border-box; 
+    /* Prioriza a fonte Merriweather para títulos e Arial para o corpo do texto */
+    font-family: Arial, sans-serif; 
+}
+
+body {
+    background-color: #f0f8ff; /* Fundo suave (Azure) */
+    line-height: 1.6; /* Melhora a legibilidade do texto */
+}
+
+/* =========================================
+ * HEADER (CABEÇALHO) 🧭
+ * ========================================= 
+ */
+header {
+    width: 100%;
+    height: 80px;
+    
+    /* Efeito Sticky: O menu acompanha a rolagem */
+    position: sticky;
+    top: 0;
+    z-index: 1000; /* Garante que o cabeçalho fique acima de outros elementos */
+
+    background-color: #a0e7f9; /* Azul Claro de Fundo */
+    /* Configuração Flexbox para alinhamento horizontal */
+    display: flex;
+    align-items: center; /* Alinhamento vertical centralizado */
+    justify-content: space-between; /* Espaço entre logo e botão */
+    padding: 0 5%; /* Padding lateral */
+    
+    /* Borda inferior com gradiente de azul para destaque visual */
+    border-bottom: 4px solid;
+    border-image-slice: 1;
+    border-image-source: linear-gradient(to right, #37c9ee, #7ab7df, #78dbf3);
+    
+    /* Sombra suave para elevação */
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+}
+
+.logo {
+    height: 60px;
+    width: auto;
+    transition: transform 0.3s ease; /* Transição suave ao interagir */
+}
+
+.logo:hover {
+    transform: scale(1.05); /* Pequeno zoom no hover */
+}
+
+/* Botão de Contato (WhatsApp) */
+.btn-contato {
+    text-decoration: none;
+    background-color: #0d7cc4; /* Azul Principal */
+    color: white;
+    padding: 10px 25px;
+    border-radius: 25px; /* Formato pill/cápsula */
+    font-weight: bold;
+    font-size: 0.95em;
+    /* Transições múltiplas para feedback visual */
+    transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 8px; /* Espaço entre ícone e texto */
+    box-shadow: 0 4px 10px rgba(13, 124, 196, 0.4);
+}
+
+.btn-contato:hover {
+    background-color: #085a94; /* Tom mais escuro */
+    transform: translateY(-3px); /* Efeito de 'subida' */
+    box-shadow: 0 6px 15px rgba(13, 124, 196, 0.6);
+}
+
+/* =========================================
+ * LAYOUT PRINCIPAL (HERO SECTION) ✨
+ * Define o container principal com o layout de duas colunas
+ * ========================================= 
+ */
+.container-principal {
+    display: flex; /* Habilita o layout flexível */
+    justify-content: space-between; /* Distribui as duas colunas */
+    align-items: flex-start; /* Alinha ao topo (importante para colunas de alturas diferentes) */
+    flex-wrap: wrap; /* Permite quebras de linha em telas pequenas */
+    width: 90%;
+    max-width: 1200px;
+    margin: 60px auto; /* Centraliza o container */
+}
+
+/* Coluna da Esquerda (Texto) */
+.coluna-texto {
+    flex-basis: 50%; /* Ocupa 50% do espaço */
+    padding-right: 30px;
+}
+
+.coluna-texto h1 {
+    font-family: "Merriweather", serif; /* Fonte serifada para destaque */
+    font-size: 3.2em;
+    color: #0d7cc4;
+    margin-bottom: 20px;
+    line-height: 1.1;
+}
+
+.coluna-texto h2 {
+    font-family: Arial, sans-serif;
+    font-size: 1.3em;
+    line-height: 1.6;
+    color: #555;
+    font-weight: 400; /* Subtítulo mais leve */
+    margin-bottom: 30px;
+}
+
+.imagem-fachada {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Coluna da Direita (Formulário) */
+.fomulario {
+    flex-basis: 45%; /* Ocupa 45% do espaço (deixando um gap natural) */
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    width: 100%;
+    /* Sombra com foco na cor primária para destaque */
+    box-shadow: 0 10px 30px rgba(13, 124, 196, 0.2); 
+    border: 1px solid #e0e0e0;
+}
+
+.fomulario h2 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 10px;
+    font-family: "Merriweather", serif;
+    font-size: 1.8em;
+}
+
+.fomulario p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 0.95em;
+}
+
+/* Estilos dos Inputs e Labels */
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #444;
+    font-size: 0.9em;
+}
+
+.input-container {
+    position: relative; /* Container pai para posicionar o ícone absolutamente */
+    margin-bottom: 20px;
+}
+
+.input-container i {
+    position: absolute; /* Posiciona o ícone dentro do input-container */
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a0e7f9; /* Azul claro */
+    font-size: 1.2em;
+}
+
+.input-com-icone {
+    width: 100%;
+    /* Padding generoso à esquerda (50px) para acomodar o ícone */
+    padding: 14px 15px 14px 50px; 
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    box-sizing: border-box;
+    font-size: 1em;
+    background-color: #fff;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.input-com-icone:focus {
+    border-color: #0d7cc4; /* Azul Principal no foco */
+    box-shadow: 0 0 8px rgba(13, 124, 196, 0.2);
+    outline: none; /* Remove o contorno padrão do navegador */
+}
+
+/* Estilo específico para o select */
+.input-com-icone.select {
+    appearance: none; /* Remove a seta padrão do SO */
+    /* Adiciona uma seta customizada usando SVG (encodado em base64) */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%230d7cc4'%3e%3cpath d='M9.293 12.95l.707.707L15.657 8l-1.414-1.414L10 10.828 5.757 6.586 4.343 8z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px top 50%; /* Posiciona a seta customizada */
+    background-size: 16px;
+}
+
+
+/* Botão Enviar */
+.fomulario button[type="submit"] {
+    width: 100%;
+    padding: 16px;
+    background-color: #28a745; /* Verde para Ação/Sucesso (atrai o clique) */
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 1.15em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.1s ease-out, box-shadow 0.3s;
+    margin-top: 20px;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+}
+
+.fomulario button[type="submit"]:hover {
+    background-color: #218838;
+    transform: translateY(-2px); /* Efeito de 'subida' ao interagir */
+    box-shadow: 0 6px 15px rgba(40, 167, 69, 0.5);
+}
+
+/* =========================================
+ * SEÇÕES GERAIS (Serviços e Depoimentos) 📄
+ * Estilos comuns para as seções secundárias
+ * ========================================= 
+ */
+section {
+    padding: 40px 0;
+}
+
+/* Títulos gerais */
+h3 {
+    text-align: center;
+    font-size: 2.2em;
+    font-family: "Merriweather", serif;
+    color: #0d7cc4;
+    margin-bottom: 10px;
+}
+
+/* Parágrafo de introdução das seções */
+.intro-servicos {
+    text-align: center;
+    font-size: 1.1em;
+    color: #666;
+    max-width: 800px;
+    margin: 0 auto 50px;
+}
+
+/* =========================================
+ * SEÇÃO DE SERVIÇOS 🧼
+ * Layout responsivo de itens (cards)
+ * ========================================= 
+ */
+.lista-servicos {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; /* Centraliza os cards */
+    gap: 30px; /* Espaçamento entre os cards */
+}
+
+.servico-item {
+    /* Flexbox: 1 (crescer), 1 (encolher), 300px (tamanho base) */
+    flex: 1 1 300px; 
+    max-width: 350px;
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.servico-item:hover {
+    transform: translateY(-8px); /* Efeito de elevação sutil */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15); 
+}
+
+.servico-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* Garante que a imagem preencha o espaço sem distorção */
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.servico-item h4 {
+    font-family: "Merriweather", serif;
+    color: #0d7cc4;
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+
+.servico-item p {
+    font-size: 0.95em;
+    line-height: 1.6;
+    color: #666;
+}
+
+/* =========================================
+ * SEÇÃO DE DEPOIMENTOS (CARROSSEL FUNCIONAL) 💬
+ * Lógica base para o funcionamento do slider
+ * ========================================= 
+ */
+.secao-depoimentos {
+    padding: 60px 0;
+    margin-top: 30px;
+    background-color: #e6f7ff; /* Fundo suave para contraste */
+}
+
+/* Container que define a área visível do carrossel */
+.carousel-container {
+    height: auto;
+    position: relative; /* Essencial para posicionar os botões de navegação */
+    width: 90%;
+    max-width: 700px; /* Limita a largura do carrossel */
+    margin: 0 auto;
+    overflow: hidden; /* Esconde os slides que estão fora da vista */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* Pista que se move horizontalmente (manipulada via JavaScript) */
+.carousel-track {
+    display: flex; /* Alinha todos os slides lado a lado */
+    transition: transform 0.5s ease-in-out; /* Transição de movimento suave */
+}
+
+/* Slide individual (Depoimento) */
+.depoimento-slide {
+    max-width: 100%; 
+    flex-shrink: 0; /* Impede que os slides diminuam, mantendo o tamanho fixo (100% do container) */
+    background-color: #fff;
+    padding: 30px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    min-height: auto; 
+}
+
+.depoimento-slide .estrelas {
+    color: #ffc107; /* Amarelo (cor de destaque para avaliações) */
+    margin-bottom: 15px;
+    font-size: 1.2em;
+}
+
+.depoimento-slide .quote {
+    font-size: 1.1em;
+    line-height: 1.7;
+    color: #333;
+    font-style: italic;
+    margin-bottom: 25px;
+    flex-grow: 1; 
+    padding-right: 10px;
+}
+
+.depoimento-slide .quote q {
+    quotes: none; /* Remove as aspas automáticas */
+}
+
+.cliente-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px; 
+}
+
+.cliente-info .avatar {
+    font-size: 3em;
+    color: #0d7cc4;
+}
+
+.cliente-info .details {
+    text-align: left;
+}
+
+.cliente-info h4 {
+    font-family: "Merriweather", serif;
+    color: #0d7cc4;
+    font-size: 1em;
+    font-weight: bold;
+    margin: 0;
+}
+
+.cliente-info h5 {
+    font-size: 0.85em;
+    color: #888;
+    font-weight: normal;
+    margin: 0;
+}
+
+/* Botões de Navegação (Setas) */
+.carousel-btn {
+    position: absolute; /* Posiciona em relação ao carousel-container */
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(13, 124, 196, 0.7); 
+    color: white;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+    border-radius: 50%; /* Transforma em círculo */
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s, transform 0.2s;
+    font-size: 1.1em;
+}
+
+.carousel-btn:hover {
+    background: #0d7cc4;
+    transform: translateY(-50%) scale(1.1); /* Efeito de crescimento no hover */
+}
+
+.carousel-btn.prev {
+    left: 10px;
+}
+
+.carousel-btn.next {
+    right: 10px;
+}
+
+/* Indicadores de Slide (Dots) */
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+}
+
+.dot {
+    height: 12px;
+    width: 12px;
+    margin: 0 6px;
+    background-color: #ccc;
+    border-radius: 50%;
+    display: inline-block;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.dot.active, .dot:hover {
+    background-color: #0d7cc4;
+    transform: scale(1.2);
+}
+
+/* =========================================
+ * FOOTER (RODAPÉ) 🦶
+ * ========================================= 
+ */
+footer {
+    background-color: #0d7cc4; 
+    color: white;
+    padding: 50px 5% 20px;
+    margin-top: 80px;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-col {
+    flex: 1; /* Permite que as colunas cresçam/diminuam */
+    min-width: 200px; /* Garante um tamanho mínimo antes de quebrar */
+    text-align: left;
+}
+
+.footer-col h4 {
+    font-family: "Merriweather", serif;
+    color: #a0e7f9; 
+    margin-bottom: 20px;
+    font-size: 1.3em;
+}
+
+.footer-col p {
+    color: #e0f7fa;
+    margin-bottom: 10px;
+    font-size: 0.95em;
+}
+
+.footer-col p i {
+    margin-right: 10px;
+    color: #a0e7f9;
+}
+
+.social-links {
+    display: flex;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.social-links a {
+    color: white;
+    font-size: 1.8em;
+    transition: color 0.3s;
+}
+
+.social-links a:hover {
+    color: #ffc107; /* Amarelo no hover para destaque */
+}
+
+.copyright {
+    text-align: center;
+    /* Linha divisória fina */
+    border-top: 1px solid rgba(255, 255, 255, 0.12); 
+    padding-top: 20px;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.9em;
+    margin-top: 20px;
+}
+
+/* =========================================
+ * BOTÃO VOLTAR AO TOPO (FLUTUANTE) ⬆️
+ * Controlado por JavaScript
+ * ========================================= 
+ */
+.btn-topo {
+    position: fixed; /* Fixado na viewport */
+    bottom: 30px; 
+    right: 30px; 
+    background-color: #28a745; /* Verde de destaque */
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: opacity 0.3s, transform 0.3s;
+    opacity: 0; /* Inicialmente invisível */
+    transform: scale(0.9); /* Inicialmente um pouco menor */
+    z-index: 999; 
+}
+
+.btn-topo.show {
+    opacity: 1; /* Torna-se visível quando a classe 'show' é adicionada pelo JS */
+    transform: scale(1);
+}
+
+.btn-topo:hover {
+    background-color: #218838;
+}
+
+/* =========================================
+ * MEDIA QUERIES (RESPONSIVIDADE) 📱
+ * Ajustes para diferentes tamanhos de tela
+ * ========================================= 
+ */
+
+/* Ajustes para telas entre ~850px e ~1024px (Laptops/Tablets Grandes) */
+@media (max-width: 1024px) {
+    .coluna-texto {
+        padding-right: 20px;
+        flex-basis: 48%; /* Pequeno ajuste no Flex Basis */
+    }
+    .fomulario {
+        flex-basis: 48%;
+    }
+}
+
+/* Ajustes principais para telas abaixo de 850px (Tablets em modo retrato) */
+@media (max-width: 850px) {
+    /* Layout principal para telas menores: passa de linha para coluna */
+    .container-principal {
+        flex-direction: column; 
+        width: 95%;
+        margin: 40px auto;
+    }
+
+    .coluna-texto {
+        flex-basis: 100%; /* Ocupa a largura total */
+        padding-right: 0;
+        margin-bottom: 40px;
+        text-align: center;
+    }
+    
+    .coluna-texto h1 {
+        font-size: 2.5em;
+    }
+
+    .coluna-texto h2 {
+        font-size: 1.1em;
+    }
+    
+    .imagem-fachada {
+        max-width: 80%; /* Reduz o tamanho da imagem da fachada no mobile */
+        margin: 20px auto 0;
+    }
+
+    .fomulario {
+        flex-basis: 100%; /* Ocupa a largura total */
+        max-width: 100%; 
+        padding: 25px;
+    }
+
+    /* Footer: Colunas empilhadas */
+    .footer-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .footer-col {
+        min-width: 100%;
+        text-align: center;
+    }
+
+    .social-links {
+        justify-content: center; /* Centraliza os ícones sociais */
+    }
+}
+
+/* Ajustes para telas abaixo de 600px (Smartphones) */
+@media (max-width: 600px) {
+    /* Header para mobile */
+    header {
+        height: auto;
+        padding: 10px 5%;
+        flex-direction: row; 
+        justify-content: space-between;
+    }
+
+    .logo {
+        height: 50px;
+    }
+
+    .btn-contato span {
+        display: none; /* Esconde o texto "Fale Conosco" para economizar espaço */
+    }
+
+    .btn-contato {
+        padding: 10px 15px;
+    }
+    
+    /* Serviços: Um item por linha */
+    .servico-item {
+        flex: 1 1 100%; 
+        max-width: 100%;
+    }
+
+    /* Depoimentos */
+    .carousel-btn {
+        width: 35px;
+        height: 35px;
+        font-size: 0.9em;
+    }
+    
+    .depoimento-slide {
+        padding: 20px 15px;
+    }
+    
+    .depoimento-slide .quote {
+        font-size: 1em;
+    }
+
+    /* Títulos menores em mobile */
+    h3 {
+        font-size: 1.8em;
+    }
+}
